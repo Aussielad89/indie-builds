@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Founder Vibe Check</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <span class="logo">🎮</span>
+    <div><h1>Founder Vibe Check</h1><p class="tagline">a tiny choose-your-own-adventure about building stuff</p></div>
+    <div class="score">Vibe: <b id="score">0</b></div>
+  </header>
+
+  <main>
+    <div id="scene" class="scene"></div>
+    <div id="choices" class="choices"></div>
+
+    <div class="rhythm hidden" id="rhythm">
+      <p class="rhythm-hint">Bonus round — type along to the beat. Hit keys in rhythm for a vibe boost.</p>
+      <div id="beat" class="beat"></div>
+      <input id="typebox" autocomplete="off" placeholder="type the falling letters…" />
+      <div id="rhythmScore" class="rhythm-score"></div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <button id="restart" class="ghost">↺ Restart</button>
+    <span>Build things. Ship things. Vibe check.</span>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

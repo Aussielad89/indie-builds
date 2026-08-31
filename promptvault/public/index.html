@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PromptVault — Prompts for Indie Hackers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">⚡</span>
+      <div>
+        <h1>PromptVault</h1>
+        <p class="tagline">Battle-tested prompts for indie hackers</p>
+      </div>
+    </div>
+    <div class="actions">
+      <input id="search" type="search" placeholder="Search prompts…" autocomplete="off" />
+      <select id="sort">
+        <option value="top">Top voted</option>
+        <option value="new">Newest</option>
+      </select>
+      <button id="submit-btn" class="primary">+ Submit a prompt</button>
+    </div>
+  </header>
+
+  <nav id="cats" class="cats" aria-label="Categories"></nav>
+
+  <main>
+    <div id="count" class="count"></div>
+    <section id="grid" class="grid"></section>
+    <div id="empty" class="empty hidden">No prompts match. Try another search or category.</div>
+  </main>
+
+  <!-- Submit modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Submit a prompt</h2>
+        <button id="modal-close" class="icon" aria-label="Close">✕</button>
+      </div>
+      <form id="submit-form">
+        <label>Title<input id="f-title" required maxlength="120" placeholder="e.g. Cold Email That Gets Replies" /></label>
+        <label>Category
+          <select id="f-category"></select>
+        </label>
+        <label>Prompt body
+          <textarea id="f-body" required rows="8" placeholder="Write the full prompt. Use {{PLACEHOLDERS}} for user input."></textarea>
+        </label>
+        <label>Tags <span class="hint">(comma separated)</span>
+          <input id="f-tags" placeholder="outreach, sales, cold-email" />
+        </label>
+        <label>Your name <span class="hint">(optional)</span>
+          <input id="f-author" placeholder="anon" />
+        </label>
+        <div class="modal-foot">
+          <span id="form-msg" class="form-msg"></span>
+          <button type="submit" class="primary">Publish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="foot">
+    <span>PromptVault · a niche prompt marketplace · copy &amp; ship</span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+promptvault.db
+promptvault.db-wal
+promptvault.db-shm
+__pycache__/
+*.pyc
+server.log
+venv/
+.venv/

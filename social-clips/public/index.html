@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Social Clip Generator</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <span class="logo">🎬</span>
+  <div><h1>Social Clip Generator</h1><p class="tagline">one video → N vertical shorts with burned-in captions</p></div>
+  <div id="backend" class="backend">backend: …</div>
+</header>
+
+<main>
+  <section class="pane">
+    <h2>1 · Source</h2>
+    <label class="fld">Media path / link (informational — processing runs in WSL2/hosted)
+      <input id="media" placeholder="C:\Users\me\podcast.mp4  or  https://…/ep.mp4" />
+    </label>
+    <label class="fld">…or paste a transcript (enables draft planning without audio)
+      <textarea id="transcript" rows="5" placeholder="Paste the episode transcript here to preview clip selection + ffmpeg plans…"></textarea>
+    </label>
+    <div class="row">
+      <label class="lbl">Target
+        <select id="target"><option value="tiktok">TikTok</option><option value="reels">Reels</option><option value="shorts">YouTube Shorts</option></select>
+      </label>
+      <label class="lbl"># Clips
+        <select id="top_n"><option>3</option><option>4</option><option>5</option></select>
+      </label>
+      <button id="run" class="primary">Generate clips</button>
+      <span id="status" class="status"></span>
+    </div>
+  </section>
+
+  <section class="pane">
+    <h2>2 · Clips</h2>
+    <div id="clips" class="clips"></div>
+    <div id="empty" class="empty hidden">Add a media path or paste a transcript, then generate.</div>
+  </section>
+</main>
+
+<footer class="foot">Social Clip Generator · WSL2 ffmpeg bypasses Windows WDAC · draft mode shows the exact command plan</footer>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Screenshot-to-Code</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <span class="logo">🖼️</span>
+  <div><h1>Screenshot-to-Code</h1><p class="tagline">paste component HTML → clean code + live preview (local LLM)</p></div>
+  <div class="actions">
+    <label class="lbl">Model <select id="model"></select></label>
+    <label class="lbl">Output
+      <select id="framework">
+        <option value="html">HTML + CSS</option>
+        <option value="react">React</option>
+        <option value="tailwind">Tailwind</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="pane">
+    <h2>1 · Paste the component's HTML</h2>
+    <textarea id="html" rows="11" placeholder="Paste the element's outerHTML here, e.g. from DevTools 'Copy > Copy outer HTML'.&#10;&#10;<div class='card'>...&#10;  <h3>Plan</h3>&#10;  <button>Upgrade</button>&#10;</div>"></textarea>
+    <div class="row">
+      <button id="extract" class="ghost">Show outline</button>
+      <button id="gen" class="primary">Generate code</button>
+      <span id="status" class="status"></span>
+    </div>
+    <pre id="outline" class="outline hidden"></pre>
+  </section>
+
+  <section class="pane">
+    <h2>2 · Generated code</h2>
+    <pre id="code" class="code">// click Generate code…</pre>
+    <div class="row">
+      <button id="copy" class="ghost">Copy code</button>
+      <button id="preview" class="primary">Render preview</button>
+    </div>
+  </section>
+
+  <section class="pane">
+    <h2>3 · Live preview <span class="hint">(HTML / Tailwind only)</span></h2>
+    <iframe id="frame" class="frame" title="preview"></iframe>
+  </section>
+</main>
+
+<footer class="foot">Screenshot-to-Code · core engine runs locally via Ollama · wrap as a Chrome extension to right-click any element</footer>
+<script src="/app.js"></script>
+</body>
+</html>

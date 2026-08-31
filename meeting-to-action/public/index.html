@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Meeting-to-Action</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">🎯</span>
+    <div><h1>Meeting-to-Action</h1><p class="tagline">transcripts → Linear / Jira tickets, locally</p></div>
+  </div>
+  <div class="actions">
+    <label class="modelline">Model
+      <select id="model"></select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="pane">
+    <h2>1 · Paste a meeting transcript</h2>
+    <textarea id="transcript" rows="10" placeholder="Paste transcript here… e.g.&#10;&#10;Alice: I'll ship the onboarding flow by Friday.&#10;Bob: Can you also fix the billing bug? High priority.&#10;Carol: I'll write the investor update, due Monday."></textarea>
+    <div class="row">
+      <button id="extract" class="primary">Extract action items</button>
+      <span id="status" class="status"></span>
+    </div>
+  </section>
+
+  <section class="pane">
+    <h2>2 · Review &amp; push</h2>
+    <div id="targets" class="targets"></div>
+    <div id="items" class="items"></div>
+    <div id="empty" class="empty hidden">No action items yet — paste a transcript and extract.</div>
+  </section>
+
+  <section class="pane">
+    <h2>3 · Push results</h2>
+    <div id="push-row" class="row hidden">
+      <select id="target"></select>
+      <button id="push" class="primary">Push selected</button>
+      <span id="push-status" class="status"></span>
+    </div>
+    <pre id="result" class="result hidden"></pre>
+  </section>
+</main>
+
+<footer class="foot">Meeting-to-Action · runs entirely on your machine via Ollama · draft mode when no PM credentials set</footer>
+<script src="/app.js"></script>
+</body>
+</html>
